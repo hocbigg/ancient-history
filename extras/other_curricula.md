@@ -1,8 +1,6 @@
-# Other curricula
+# Other Curricula
 
-This curriculum is one of a few efforts to inform learners how they can pursue Ancient History independently. Below are a few other such efforts.
+This directory provides alternative curricular pathways, institutional degree benchmarks, open-access syllabi, and distance-learning frameworks in Ancient History to help self-directed scholars audit their progress against collegiate standards.
 
-- [Beautiful Feet Books: Ancient History Intermediate Study](https://www.bfbooks.com/Ancient-History-Intermediate-Pack)
-- [Story of the World: Volume 1 - Ancient Times](https://welltrainedmind.com/c/story-of-the-world-vol-1-ancient-times/)
-- [Heritage History: Ancient History Library](https://www.heritage-history.com/index.php?c=resources&s=ancient)
-- [Class Central: Ancient History Courses Collection](https://www.classcentral.com/subject/ancient-history)
+- [BA (Honours) Classical Studies & Ancient History Degree Specification (The Open University)](https://www.open.ac.uk/courses/arts/degrees/ba-classical-studies-q85)
+
