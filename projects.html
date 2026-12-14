@@ -1,91 +1,391 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
 
-<title>Projects</title>
-<link rel="stylesheet" href="/ancient-history/style.css">
-<meta name="description" content="">
+  <title>Projects</title>
+  <meta name="description" content="Projects curriculum by hocbigg.">
+  <meta name="author" content="hocbigg">
 
-<link rel="canonical" href="https://hocbigg.github.io/ancient-history/">
+  <link rel="canonical" href="https://hocbigg.github.io/ancient-history/projects.html">
+  <meta property="og:title" content="Projects">
+  <meta property="og:description" content="Projects curriculum by hocbigg.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hocbigg.github.io/ancient-history/projects.html">
+  <link rel="icon" href="https://hocbigg.github.io/images/favicon.ico">
 
-<meta property="og:title" content="Projects">
-<meta property="og:description" content="">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://hocbigg.github.io/ancient-history/">
-<meta name="author" content="hocbigg">
-<link rel="icon" href="https://hocbigg.github.io/images/favicon.ico">
+  <style>
+:root {
+  color-scheme: light dark;
+
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #595959;
+  --border: #e0e0e0;
+  --th-bg: #f6f8fa;
+  --code-bg: #f4f4f4;
+  --link: #0969da;
+  --focus-ring: #0969da;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --muted: #8b949e;
+    --border: #30363d;
+    --th-bg: #161b22;
+    --code-bg: #161b22;
+    --link: #58a6ff;
+    --focus-ring: #58a6ff;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 1.5rem auto;
+  max-width: 60rem;
+  padding: 0 1rem 3.5rem;
+  background-color: var(--bg);
+  color: var(--fg);
+  font: 1.15rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+
+.site-header {
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 0.5rem 1.25rem;
+  font-size: 1rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+nav .nav-brand {
+  color: var(--fg);
+  font-weight: 700;
+  margin-right: 0.5rem;
+}
+
+.skip-link {
+  position: absolute;
+  transform: translateY(-150%);
+  left: 1rem;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.5rem 1rem;
+  z-index: 100;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(1rem);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.3;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: var(--fg);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 2rem;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+h5 {
+  font-size: 1.15rem;
+}
+
+h6 {
+  font-size: 1rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+p, ul, ol, blockquote, table {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+li > ul,
+li > ol {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+li {
+  margin-bottom: 0.25rem;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:has(img) {
+  text-decoration: none;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.page-header .page-subtitle {
+  color: var(--muted);
+  font-size: 1.15rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.page-header img {
+  margin: 0 auto 1rem;
+  display: block;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  background-color: var(--code-bg);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+pre {
+  background-color: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  border: none;
+  font-size: 0.9rem;
+  border-radius: 0;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.75rem;
+  vertical-align: top;
+}
+
+th {
+  background-color: var(--th-bg);
+  font-weight: 600;
+}
+
+blockquote {
+  margin-inline: 0;
+  border-left: 4px solid var(--border);
+  padding-left: 1rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    color: #000;
+    background: #fff;
+  }
+  .skip-link, nav {
+    display: none;
+  }
+}
+  </style>
 </head>
-
 <body>
 
-<nav>
-<a href="/">Hocbigg</a>
-<a href="/ancient-history/">Ancient-History</a>
-<a href="/ancient-history/advanced_topics.html">Advanced Topics</a>
-<a href="/ancient-history/projects.html">Projects</a>
-<a href="/ancient-history/extras/courses.html">Extra Courses</a>
-<a href="/ancient-history/extras/readings.html">Extra Reading</a>
-<a href="https://github.com/hocbigg/ancient-history/" target="_blank">View on Github</a>
-</nav>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<main>
-<article>
+  <header class="site-header">
+    <nav aria-label="Main Navigation">
+    <ul>
+      <li><a href="https://hocbigg.github.io/" class="nav-brand">Hocbigg</a></li>
+      <li><a href="/ancient-history/">Ancient History</a></li>
+      <li><a href="/ancient-history/advanced_topics.html">Advanced Topics</a></li>
+      <li><a href="/ancient-history/projects.html">Projects</a></li>
+      <li><a href="/ancient-history/extras/readings.html">Extra Readings</a></li>
+      <li><a href="/ancient-history/extras/courses.html">Extra Courses</a></li>
+      <li><a href="https://github.com/hocbigg/ancient-history" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+    </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <article>
 
 <h1 id="projects">Projects</h1>
-<p>This page is a curated collection of well-written, step-by-step guides for learning Ancient History through hands-on, project-based practice.</p>
 <blockquote>
-<p><em>What I cannot create, I do not understand — Richard Feynman.</em></p>
+<p>"What I cannot create, I do not understand." — Richard Feynman</p>
 </blockquote>
-<p>These projects are meant to support learning throughout the curriculum, not only at the end.<br />
-By building, writing, creating, or reconstructing real artifacts in the field, learners develop practical understanding alongside theoretical study.</p>
-<h2 id="tutorials">Tutorials</h2>
 <ul>
-<li><a href="#reconstruct-your-own-chronology">Reconstruct Your Own Chronology</a></li>
-<li><a href="#write-your-own-narrative-history">Write Your Own Narrative History</a></li>
-<li><a href="#compose-your-own-historical-commentary">Compose Your Own Historical Commentary</a></li>
-<li><a href="#build-your-own-prosopography">Build Your Own Prosopography</a></li>
-<li><a href="#produce-your-own-archaeological-report">Produce Your Own Archaeological Report</a></li>
-<li><a href="#write-your-own-biographical-study">Write Your Own Biographical Study</a></li>
-<li><a href="#compile-your-own-source-collection">Compile Your Own Source Collection</a></li>
+<li><a href="#write-your-own-primary-source-commentaries">Primary Source Commentaries</a></li>
+<li><a href="#encode-your-own-epidoc-digital-editions">EpiDoc Digital Editions</a></li>
+<li><a href="#annotate-your-own-linguistic-treebanks">Linguistic Treebanks</a></li>
+<li><a href="#build-your-own-historical-maps">Historical Maps</a></li>
+<li><a href="#compile-your-own-prosopographies">Prosopographies</a></li>
+<li><a href="#construct-your-own-historical-network-graphs">Historical Network Graphs</a></li>
+<li><a href="#draw-your-own-harris-matrices">Harris Matrices</a></li>
+<li><a href="#build-your-own-3d-archaeological-reconstructions">3D Archaeological Reconstructions</a></li>
+<li><a href="#run-your-own-computational-text-analyses">Computational Text Analyses</a></li>
 </ul>
-<h3 id="reconstruct-your-own-chronology">Reconstruct Your Own Chronology</h3>
+<h2 id="write-your-own-primary-source-commentaries">Write your own primary source commentaries</h2>
 <ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.aeontimeline.com/guides/ancient-history">Create an Ancient History Timeline</a> (Software guide / Tutorial using Aeon Timeline)</li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=O_UrVLTdLto">How to create your own HISTORICAL TIMELINE - A Reader's Guide</a> (Video tutorial)</li>
+<li><a href="https://warwick.ac.uk/fac/arts/history/students/modules/hi2d2/assessment/commentary" target="_blank" rel="noopener noreferrer">Guide to Writing a Commentary on Primary Sources (University of Warwick)</a></li>
+<li><a href="https://gcgosling.wordpress.com/2015/03/06/source-commentary" target="_blank" rel="noopener noreferrer">Writing a Source Commentary: A Step-by-Step Practical Outline (G. C. Gosling)</a></li>
 </ul>
-<h3 id="write-your-own-narrative-history">Write Your Own Narrative History</h3>
+<h2 id="encode-your-own-epidoc-digital-editions">Encode your own EpiDoc digital editions</h2>
 <ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=4eLX-IA1Ofs">How To Write A Historical Narrative?</a> (Video tutorial)</li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://thehistoryquill.com/how-to-write-historical-fiction-in-10-steps">How to write historical fiction in 10 steps</a> (Step-by-step guide — adaptable to non-fiction narrative synthesis)</li>
+<li><a href="https://github.com/EpiDoc/Tutorials" target="_blank" rel="noopener noreferrer">EpiDoc Tutorials: Online Syllabus, Exercises, and Templates (EpiDoc GitHub)</a></li>
+<li><a href="https://epidoc.stoa.org/gl/latest/" target="_blank" rel="noopener noreferrer">EpiDoc Guidelines for Structured Markup of Ancient Documents in TEI XML</a></li>
+<li><a href="https://teach.dariah.eu/course/view.php?name=ENCODE" target="_blank" rel="noopener noreferrer">ENCODE: Digital Tools for the Research and Study of Ancient Writing Cultures (#dariahTeach)</a></li>
 </ul>
-<h3 id="compose-your-own-historical-commentary">Compose Your Own Historical Commentary</h3>
+<h2 id="annotate-your-own-linguistic-treebanks">Annotate your own linguistic treebanks</h2>
 <ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://warwick.ac.uk/fac/arts/history/students/modules/hi2d2/assessment/commentary">Guide to Writing a Commentary on Primary Source(s)</a> (University instructional guide)</li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://gcgosling.wordpress.com/2015/03/06/source-commentary">Writing a Source Commentary</a> (Step-by-step procedural outline)</li>
+<li><a href="https://github.com/SunoikisisDC/SunoikisisDC-2017-2018/wiki/Treebanking-1:-morphosyntactic-annotation" target="_blank" rel="noopener noreferrer">Treebanking 1: Morphosyntactic Annotation Workshop (SunoikisisDC)</a></li>
+<li><a href="https://perseids-project.github.io/harrington_trees/" target="_blank" rel="noopener noreferrer">Basic Treebanking Guidelines and Tagset Reference (J. Matthew Harrington / Perseids)</a></li>
+<li><a href="http://nlp.perseus.tufts.edu/syntax/treebank/greekguidelines.pdf" target="_blank" rel="noopener noreferrer">Guidelines for the Syntactic Annotation of the Ancient Greek Dependency Treebank (Perseus Project)</a></li>
+<li><a href="https://www.perseids.org/" target="_blank" rel="noopener noreferrer">Perseids Platform: Web Workspace for Greek and Latin Treebanking with Arethusa</a></li>
 </ul>
-<h3 id="build-your-own-prosopography">Build Your Own Prosopography</h3>
+<h2 id="build-your-own-historical-maps">Build your own historical maps</h2>
 <ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://prosopography.history.ox.ac.uk/images/01%20Verboven%20pdf.pdf">A Short Manual to the Art of Prosopography</a> (Manual / Introductory guide to the method)</li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://campus.dariah.eu/resources/hosted/an-introduction-to-prosopography">An Introduction to Prosopography</a> (Tutorial overview with methodological steps)</li>
+<li><a href="https://programminghistorian.org/en/lessons/georeferencing-qgis" target="_blank" rel="noopener noreferrer">Georeferencing Historical Maps in QGIS (The Programming Historian)</a></li>
+<li><a href="https://programminghistorian.org/en/lessons/geocoding-qgis" target="_blank" rel="noopener noreferrer">Geocoding Historical Data using QGIS (The Programming Historian)</a></li>
+<li><a href="https://programminghistorian.org/en/lessons/finding-places-world-historical-gazetteer" target="_blank" rel="noopener noreferrer">Finding Places in Text with the World Historical Gazetteer (The Programming Historian)</a></li>
+<li><a href="https://recogito.pelagios.org/help/tutorial" target="_blank" rel="noopener noreferrer">10 Minute Tutorial: Mapping Places in Ancient Texts and Images with Recogito (Pelagios Network)</a></li>
+<li><a href="https://github.com/SunoikisisDC/SunoikisisDC-2025-2026/wiki/5-GIS" target="_blank" rel="noopener noreferrer">Geographic Information Systems for Ancient Data: Seminar and QGIS Tutorial (SunoikisisDC)</a></li>
 </ul>
-<h3 id="produce-your-own-archaeological-report">Produce Your Own Archaeological Report</h3>
+<h2 id="compile-your-own-prosopographies">Compile your own prosopographies</h2>
 <ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.bu.edu/archaeology/writing-guide-in-archaeology">Writing Guide in Archaeology</a> (Comprehensive university writing guide)</li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=EDXgNh4rIB4">Improving Your Archaeological Skills: How to Write Better Technical Reports</a> (Video tutorial from Society for American Archaeology)</li>
+<li><a href="http://prosopography.history.ox.ac.uk/tutorial/tutorial_1.htm" target="_blank" rel="noopener noreferrer">Prosopography for Beginners: Step-by-Step Spreadsheet Tutorial (University of Oxford)</a></li>
+<li><a href="https://prosopography.history.ox.ac.uk/images/01%20Verboven%20pdf.pdf" target="_blank" rel="noopener noreferrer">A Short Manual to the Art of Prosopography (Verboven, Carlier &amp; Dumolyn / Oxford)</a></li>
+<li><a href="https://campus.dariah.eu/resources/hosted/an-introduction-to-prosopography" target="_blank" rel="noopener noreferrer">An Introduction to Prosopography: Scoping, Disambiguation, and Factoid Modeling (DARIAH-Campus)</a></li>
 </ul>
-<h3 id="write-your-own-biographical-study">Write Your Own Biographical Study</h3>
+<h2 id="construct-your-own-historical-network-graphs">Construct your own historical network graphs</h2>
 <ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://faculty.chass.ncsu.edu/slatta/hi216/HI598/histresguide.htm">A Step-by-Step Guide to Doing Historical Research</a> (Procedural guide adaptable to biographical writing)</li>
+<li><a href="https://programminghistorian.org/en/lessons/creating-network-diagrams-from-historical-sources" target="_blank" rel="noopener noreferrer">From Hermeneutics to Data to Networks: Data Extraction and Network Visualization of Historical Sources (The Programming Historian)</a></li>
+<li><a href="https://programminghistorian.org/en/lessons/exploring-and-analyzing-network-data-with-python" target="_blank" rel="noopener noreferrer">Exploring and Analyzing Network Data with Python (The Programming Historian)</a></li>
 </ul>
-<h3 id="compile-your-own-source-collection">Compile Your Own Source Collection</h3>
+<h2 id="draw-your-own-harris-matrices">Draw your own Harris matrices</h2>
 <ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://faculty.chass.ncsu.edu/slatta/hi216/HI598/histresguide.htm">A Step-by-Step Guide to Doing Historical Research</a> (Includes steps for gathering and organizing sources)</li>
+<li><a href="http://www.harrismatrix.com/harrisbook.html" target="_blank" rel="noopener noreferrer">Principles of Archaeological Stratigraphy (Edward C. Harris)</a></li>
+<li><a href="http://www.bajr.org/BAJRGuides/23.%20Recording,%20Reporting,%20Planning%20Conventions%20and%20other%20templates/23Templates.pdf" target="_blank" rel="noopener noreferrer">BAJR Guide 23: Context Sheets, Harris Matrix Conventions, and Recording Templates (BAJR)</a></li>
+<li><a href="https://www.archaeologists.net/work/toolkits/ag2gp/strat-overview" target="_blank" rel="noopener noreferrer">Stratigraphic Analysis Toolkit: Matrix Checking and Phasing Workflow (Chartered Institute for Archaeologists)</a></li>
 </ul>
-</article>
-</main>
+<h2 id="build-your-own-3d-archaeological-reconstructions">Build your own 3D archaeological reconstructions</h2>
+<ul>
+<li><a href="https://github.com/SunoikisisDC/SunoikisisDC-2020-2021/wiki/CH1-3D-Imaging" target="_blank" rel="noopener noreferrer">3D Imaging and Photogrammetry Tutorial with Agisoft Metashape (SunoikisisDC)</a></li>
+<li><a href="https://github.com/SunoikisisDC/SunoikisisDC-2021-2022/wiki/5-3D-modelling" target="_blank" rel="noopener noreferrer">3D Modelling and Reconstruction of a Pompeian Building in Blender (SunoikisisDC)</a></li>
+<li><a href="https://github.com/SunoikisisDC/SunoikisisDC-2023-2024/wiki/8.-3D-Modelling" target="_blank" rel="noopener noreferrer">3D Modelling: Archaeological Reconstruction and 3D Printing with SketchUp and TinkerCAD (SunoikisisDC)</a></li>
+</ul>
+<h2 id="run-your-own-computational-text-analyses">Run your own computational text analyses</h2>
+<ul>
+<li><a href="https://programminghistorian.org/en/lessons/corpus-analysis-with-antconc" target="_blank" rel="noopener noreferrer">Corpus Analysis with AntConc (The Programming Historian)</a></li>
+<li><a href="https://programminghistorian.org/en/lessons/topic-modeling-and-mallet" target="_blank" rel="noopener noreferrer">Getting Started with Topic Modeling and MALLET (The Programming Historian)</a></li>
+<li><a href="https://programminghistorian.org/en/lessons/introduction-to-stylometry-with-python" target="_blank" rel="noopener noreferrer">Introduction to Stylometry with Python (The Programming Historian)</a></li>
+</ul>
+    </article>
+  </main>
 
 </body>
 </html>

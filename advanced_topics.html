@@ -1,180 +1,361 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
 
-<title>Advanced Topics</title>
-<link rel="stylesheet" href="/ancient-history/style.css">
-<meta name="description" content="">
+  <title>Ancient History: Advanced Topics</title>
+  <meta name="description" content="Ancient History: Advanced Topics curriculum by hocbigg.">
+  <meta name="author" content="hocbigg">
 
-<link rel="canonical" href="https://hocbigg.github.io/ancient-history/">
+  <link rel="canonical" href="https://hocbigg.github.io/ancient-history/advanced_topics.html">
+  <meta property="og:title" content="Ancient History: Advanced Topics">
+  <meta property="og:description" content="Ancient History: Advanced Topics curriculum by hocbigg.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hocbigg.github.io/ancient-history/advanced_topics.html">
+  <link rel="icon" href="https://hocbigg.github.io/images/favicon.ico">
 
-<meta property="og:title" content="Advanced Topics">
-<meta property="og:description" content="">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://hocbigg.github.io/ancient-history/">
-<meta name="author" content="hocbigg">
-<link rel="icon" href="https://hocbigg.github.io/images/favicon.ico">
+  <style>
+:root {
+  color-scheme: light dark;
+
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #595959;
+  --border: #e0e0e0;
+  --th-bg: #f6f8fa;
+  --code-bg: #f4f4f4;
+  --link: #0969da;
+  --focus-ring: #0969da;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --muted: #8b949e;
+    --border: #30363d;
+    --th-bg: #161b22;
+    --code-bg: #161b22;
+    --link: #58a6ff;
+    --focus-ring: #58a6ff;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 1.5rem auto;
+  max-width: 60rem;
+  padding: 0 1rem 3.5rem;
+  background-color: var(--bg);
+  color: var(--fg);
+  font: 1.15rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+
+.site-header {
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 0.5rem 1.25rem;
+  font-size: 1rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+nav .nav-brand {
+  color: var(--fg);
+  font-weight: 700;
+  margin-right: 0.5rem;
+}
+
+.skip-link {
+  position: absolute;
+  transform: translateY(-150%);
+  left: 1rem;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.5rem 1rem;
+  z-index: 100;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(1rem);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.3;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: var(--fg);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 2rem;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+h5 {
+  font-size: 1.15rem;
+}
+
+h6 {
+  font-size: 1rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+p, ul, ol, blockquote, table {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+li > ul,
+li > ol {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+li {
+  margin-bottom: 0.25rem;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:has(img) {
+  text-decoration: none;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.page-header .page-subtitle {
+  color: var(--muted);
+  font-size: 1.15rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.page-header img {
+  margin: 0 auto 1rem;
+  display: block;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  background-color: var(--code-bg);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+pre {
+  background-color: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  border: none;
+  font-size: 0.9rem;
+  border-radius: 0;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.75rem;
+  vertical-align: top;
+}
+
+th {
+  background-color: var(--th-bg);
+  font-weight: 600;
+}
+
+blockquote {
+  margin-inline: 0;
+  border-left: 4px solid var(--border);
+  padding-left: 1rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    color: #000;
+    background: #fff;
+  }
+  .skip-link, nav {
+    display: none;
+  }
+}
+  </style>
 </head>
-
 <body>
 
-<nav>
-<a href="/">Hocbigg</a>
-<a href="/ancient-history/">Ancient-History</a>
-<a href="/ancient-history/advanced_topics.html">Advanced Topics</a>
-<a href="/ancient-history/projects.html">Projects</a>
-<a href="/ancient-history/extras/courses.html">Extra Courses</a>
-<a href="/ancient-history/extras/readings.html">Extra Reading</a>
-<a href="https://github.com/hocbigg/ancient-history/" target="_blank">View on Github</a>
-</nav>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<main>
-<article>
+  <header class="site-header">
+    <nav aria-label="Main Navigation">
+    <ul>
+      <li><a href="https://hocbigg.github.io/" class="nav-brand">Hocbigg</a></li>
+      <li><a href="/ancient-history/">Ancient History</a></li>
+      <li><a href="/ancient-history/advanced_topics.html">Advanced Topics</a></li>
+      <li><a href="/ancient-history/projects.html">Projects</a></li>
+      <li><a href="/ancient-history/extras/readings.html">Extra Readings</a></li>
+      <li><a href="/ancient-history/extras/courses.html">Extra Courses</a></li>
+      <li><a href="https://github.com/hocbigg/ancient-history" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+    </ul>
+    </nav>
+  </header>
 
-<h1 id="advanced-topics">Advanced Topics</h1>
-<p>The remaining sections (VI through XI) are not required for a good general understanding. They are specialization tracks that let you go deeper into specific aspects of ancient history.</p>
+  <main id="main-content">
+    <article>
+
+<h1 id="ancient-history-advanced-topics">Ancient History: Advanced Topics</h1>
+<p>This guide presents specialized tracks for independent learners who have completed a core undergraduate foundation in Ancient History and want to move into historiographical debate, institutional and quantitative analysis, comparative global frameworks, or technical primary-source methods. You are expected to choose one or a few tracks that match your interests rather than attempting to complete every track.</p>
 <ul>
-<li>VI. Economy, Society, and Power</li>
-<li>VII. Warfare, Technology, and Administration</li>
-<li>VIII. Late Antiquity (300–700 CE)</li>
-<li>IX. Comparative Empires &amp; Global Systems</li>
-<li>X. Working with Ancient Sources</li>
-<li>XI. Research &amp; Writing</li>
+<li><a href="#ancient-economies-institutions-and-social-structures">Ancient Economies, Institutions, and Social Structures</a>: Investigates ancient agrarian and market economies, unfree labor systems, private law, and social constructions of gender and kinship.</li>
+<li><a href="#warfare-imperial-strategy-and-state-formation">Warfare, Imperial Strategy, and State Formation</a>: Analyzes military revolutions, logistics, frontier strategy, and state mobilization across the Mediterranean and East Asia.</li>
+<li><a href="#late-antiquity-and-mediterranean-transformations">Late Antiquity and Mediterranean Transformations</a>: Examines the transformation of the late Roman West, the resilience of Byzantium and Sasanian Iran, and the emergence of the early Islamic empire.</li>
+<li><a href="#comparative-empires-and-afro-eurasian-global-history">Comparative Empires and Afro-Eurasian Global History</a>: Evaluates macro-comparative empire building, trans-Eurasian trade networks, climatic and epidemiological shocks, and steppe frontier dynamics.</li>
+<li><a href="#ancient-textual-epistemology-epigraphy-and-digital-humanities">Ancient Textual Epistemology, Epigraphy, and Digital Humanities</a>: Develops practical skills in interpreting inscriptions, papyri, and cuneiform tablets alongside digital encoding and historical GIS.</li>
 </ul>
-<h2 id="economy-society-and-power">Economy, Society, and Power</h2>
-<table>
-<thead>
-<tr>
-<th>Topic</th>
-<th>Resource</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Ancient economy</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://www.princeton.edu/~pswpc/">Princeton Ancient Economy Project</a></td>
-</tr>
-<tr>
-<td>Slavery</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://searchworks.stanford.edu/view/9378043">Stanford Slavery &amp; Abolition (Ancient)</a> (focus on ancient contexts)</td>
-</tr>
-<tr>
-<td>Law</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://avalon.law.yale.edu/subject_menus/ancient.asp">Avalon Project Hammurabi, Roman Law</a></td>
-</tr>
-<tr>
-<td>Gender</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<h2 id="warfare-technology-and-administration">Warfare, Technology, and Administration</h2>
-<ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://oyc.yale.edu/">Yale Open Course: Ancient Warfare</a> (integrated into ancient history lectures)</li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.britishmuseum.org/collection">British Museum weapons &amp; technology</a></li>
-<li>Roman military &amp; bureaucracy (MIT) — (left as MIT reference; see MIT OCW ancient Rome)</li>
-</ul>
-<h2 id="late-antiquity-300700-ce">Late Antiquity (300–700 CE)</h2>
-<table>
-<thead>
-<tr>
-<th>Topic</th>
-<th>Resource</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Fall/Transformation of Rome</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://oyc.yale.edu/history/hist-210">Open Yale: Late Antiquity</a></td>
-</tr>
-<tr>
-<td>Byzantium</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://www.doaks.org/">Dumbarton Oaks</a></td>
-</tr>
-<tr>
-<td>Sassanian Persia</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://www.livius.org/">Livius.org</a></td>
-</tr>
-</tbody>
-</table>
-<h2 id="comparative-empires-global-systems">Comparative Empires &amp; Global Systems</h2>
-<table>
-<thead>
-<tr>
-<th>Topic</th>
-<th>Resource</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Rome, Han, Persia</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://oyc.yale.edu/">Open Yale: Early Empires</a></td>
-</tr>
-<tr>
-<td>Silk Roads (ancient)</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://oyc.yale.edu/history">Valerie Hansen Yale lectures</a> (related Yale Open Courses)</td>
-</tr>
-<tr>
-<td>Climate &amp; collapse</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://www.ncei.noaa.gov/products/paleoclimatology">NOAA + PNAS ancient climate</a></td>
-</tr>
-</tbody>
-</table>
-<h2 id="working-with-ancient-sources">Working with Ancient Sources</h2>
-<table>
-<thead>
-<tr>
-<th>Topic</th>
-<th>Resource</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Greek &amp; Roman texts</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://www.perseus.tufts.edu/hopper/">Perseus Digital Library</a></td>
-</tr>
-<tr>
-<td>Near Eastern texts</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://etcsl.orinst.ox.ac.uk/">ETCSL (Sumerian)</a></td>
-</tr>
-<tr>
-<td>Egyptian texts</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://uee.ucla.edu/">UCLA Egyptian texts</a> (related resources)</td>
-</tr>
-<tr>
-<td>Chinese texts</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://ctext.org/">Chinese Text Project</a></td>
-</tr>
-</tbody>
-</table>
-<h2 id="xi-research-writing">XI. Research &amp; Writing</h2>
-<table>
-<thead>
-<tr>
-<th>Topic</th>
-<th>Resource</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Historical research</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://history.unc.edu/beyond-the-classroom/launch/">UNC History Toolkit</a></td>
-</tr>
-<tr>
-<td>Citation &amp; writing</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://owl.purdue.edu/owl/research_and_citation/chicago_manual_17th_edition/">Purdue OWL + Chicago Manual online</a></td>
-</tr>
-<tr>
-<td>Ancient history writing</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://oyc.yale.edu/">Open Yale guidance</a> (integrated into history courses)</td>
-</tr>
-</tbody>
-</table>
-</article>
-</main>
+<h2 id="ancient-economies-institutions-and-social-structures">Ancient Economies, Institutions, and Social Structures</h2>
+<p>This track moves beyond political narrative to examine how ancient states and households organized production, unfree labor, legal rights, and social hierarchies.</p>
+<p>The Ancient Economy and New Institutional Economics: <a href="https://books.google.com/books?isbn=9781107673076" target="_blank" rel="noopener noreferrer">The Cambridge Economic History of the Greco-Roman World (Walter Scheidel, Ian Morris, and Richard P. Saller, eds.)</a> - Synthesizes the shift from Moses Finley's primitivist model to New Institutional Economics, measuring transaction costs, market integration, demography, and growth across classical antiquity.</p>
+<p>Comparative Slavery and Coercive Labor Systems: <a href="https://library.oapen.org/handle/20.500.12657/63910" target="_blank" rel="noopener noreferrer">The Palgrave Handbook of Global Slavery throughout History (Damian A. Pargas and Juliane Schiel, eds. / OAPEN Library)</a> - Study Part I of this open-access handbook for specialist essays on Egyptian, Greek, and Roman slavery alongside archaeological frameworks for analyzing coerced labor.</p>
+<p>Ancient Law, Jurisprudence, and Property Rights: <a href="https://books.google.com/books?isbn=9780521639613" target="_blank" rel="noopener noreferrer">Roman Law in Context (David Johnston)</a> - Explains how Roman civil jurisprudence operated in daily social and economic life across family inheritance, property rights, commercial agency, and litigation.</p>
+<p>Gender, Sexuality, and Kinship Structures: <a href="https://books.google.com/books?isbn=9780521557399" target="_blank" rel="noopener noreferrer">Studying Gender in Classical Antiquity (Lin Foxhall)</a> - Combines literary, epigraphic, spatial, and archaeological evidence to analyze how gender intersected with age, legal status, household production, and civic power in Greece and Rome.</p>
+<h2 id="warfare-imperial-strategy-and-state-formation">Warfare, Imperial Strategy, and State Formation</h2>
+<p>This track investigates how organized violence, military logistics, and recruitment systems drove institutional change and imperial expansion across the ancient world.</p>
+<p>Archaic and Classical Greek Warfare: <a href="https://books.google.com/books?isbn=9781612009988" target="_blank" rel="noopener noreferrer">Greek Warfare: Myths and Realities (Hans van Wees)</a> - Challenges the traditional orthodoxy of rigid hoplite phalanx battles by reassessing light troops, naval power, logistics, and the social realities of Greek combat.</p>
+<p>Hellenistic Military Systems and Combined Arms: <a href="https://books.google.com/books?isbn=9780631226086" target="_blank" rel="noopener noreferrer">War in the Hellenistic World: A Social and Cultural History (Angelos Chaniotis)</a> - Traces how continuous warfare after Alexander reshaped royal finances, mercenary markets, siegecraft, and civic memory across the Hellenistic Mediterranean and Near East.</p>
+<p>Roman Imperial Strategy and Military Institutions: <a href="https://www.youtube.com/watch?v=jiMIi8CrI_c" target="_blank" rel="noopener noreferrer">A History of The Roman Army (Adrian Goldsworthy / The Pharos Foundation, YouTube)</a> - Watch all five parts of this free lecture series (starting with Part 1 on Caesar's reforms) to follow Roman recruitment, logistics, frontier control, civil war, and late antique transformation.</p>
+<p>Early Chinese Military Thought and State Mobilization: <a href="https://books.google.com/books?isbn=9780791400777" target="_blank" rel="noopener noreferrer">Sanctioned Violence in Early China (Mark Edward Lewis)</a> - Analyzes how Warring States polities replaced aristocratic chariot warfare with mass conscript armies, legalist administrative mobilization, and codified strategic theory.</p>
+<h2 id="late-antiquity-and-mediterranean-transformations">Late Antiquity and Mediterranean Transformations</h2>
+<p>This track bridges classical antiquity and the early medieval world by examining institutional continuity, imperial rivalry, and religious transformation between c. 300 and 800 CE.</p>
+<p>The Fall versus Transformation Debate: <a href="https://oyc.yale.edu/history/hist-210" target="_blank" rel="noopener noreferrer">The Early Middle Ages, 284-1000 (HIST 210, Open Yale Courses)</a> - Complete this free 22-lecture Yale course by Paul Freedman to engage with third-century crisis, Christianization, barbarian kingdoms, and the core historiographical debate over Roman collapse versus gradual transformation.</p>
+<p>The Sasanian Empire and Late Antique Iranshahr: <a href="https://books.google.com/books?isbn=9781850438984" target="_blank" rel="noopener noreferrer">Sasanian Persia: The Rise and Fall of an Empire (Touraj Daryaee)</a> - Reconstructs the political ideology, Zoroastrian institutions, fiscal administration, and social structure of Sasanian Iran as Rome's eastern peer rival.</p>
+<p>The Early Byzantine State and Administrative Resilience: <a href="https://books.google.com/books?isbn=9780197549322" target="_blank" rel="noopener noreferrer">The New Roman Empire: A History of Byzantium (Anthony Kaldellis)</a> - Focus on the opening sections from Constantine through the eighth century to understand how the Eastern Roman state adapted its fiscal, legal, and military structures to survive territorial contraction.</p>
+<p>The Rise of Islam and the Late Antique Near East: <a href="https://books.google.com/books?isbn=9780199916368" target="_blank" rel="noopener noreferrer">In God's Path: The Arab Conquests and the Creation of an Islamic Empire (Robert G. Hoyland)</a> - Integrates Arabic traditions with Greek, Syriac, Armenian, and Coptic sources to place the seventh-century Arab conquests and Umayyad state formation within Late Antique geopolitics.</p>
+<h2 id="comparative-empires-and-afro-eurasian-global-history">Comparative Empires and Afro-Eurasian Global History</h2>
+<p>This track steps back from individual regions to examine structural parallels, long-distance connections, environmental shocks, and frontier interactions across Afro-Eurasia.</p>
+<p>Comparative Imperial Dynamics: Rome and Han China: <a href="https://books.google.com/books?isbn=9780195336900" target="_blank" rel="noopener noreferrer">Rome and China: Comparative Perspectives on Ancient World Empires (Walter Scheidel, ed.)</a> - Compares fiscal extraction, bureaucratic recruitment, monetary regimes, and political divergence across the Roman and Qin-Han empires to test structural theories of state power.</p>
+<p>Trans-Eurasian Trade and Maritime Networks: <a href="https://doi.org/10.1515/9783110607628" target="_blank" rel="noopener noreferrer">Handbook of Ancient Afro-Eurasian Economies, Volume 3: Frontier-Zone Processes and Transimperial Exchange (Sitta von Reden, ed. / De Gruyter Open Access)</a> - Study this peer-reviewed open-access volume to trace overland Silk Road corridors and Indian Ocean maritime trade linking the Mediterranean, Iran, Central Asia, South Asia, and Han China.</p>
+<p>Paleoclimate, Disease Pandemics, and Societal Shocks: <a href="https://books.google.com/books?isbn=9780691166834" target="_blank" rel="noopener noreferrer">The Fate of Rome: Climate, Disease, and the End of an Empire (Kyle Harper)</a> - Integrates ice-core climate proxies, speleothems, and ancient pathogen DNA with historical texts to evaluate how climatic shifts and pandemics stressed Roman demographic and fiscal capacity.</p>
+<p>Pastoral Nomads and Sedentary Imperial Frontiers: <a href="https://books.google.com/books?isbn=9780521543828" target="_blank" rel="noopener noreferrer">Ancient China and Its Enemies: The Rise of Nomadic Power in East Asian History (Nicola Di Cosmo)</a> - Combines Inner Asian steppe archaeology with critical readings of Sima Qian's historiography to explain how nomadic confederations like the Xiongnu coevolved with agrarian empires.</p>
+<h2 id="ancient-textual-epistemology-epigraphy-and-digital-humanities">Ancient Textual Epistemology, Epigraphy, and Digital Humanities</h2>
+<p>This track trains learners in the technical and digital methods used to decipher, encode, map, and historically interpret ancient inscriptions, papyri, and clay tablets.</p>
+<p>Greek and Latin Epigraphy: <a href="https://books.google.com/books?isbn=9780521549547" target="_blank" rel="noopener noreferrer">The Cambridge Manual of Latin Epigraphy (Alison E. Cooley)</a> - Guides readers through how stone and bronze inscriptions were commissioned, displayed, reused, and published, building practical literacy in reading epigraphic corpora.</p>
+<p>Documentary Papyrology and Material Archives: <a href="https://books.google.com/books?isbn=9780815379928" target="_blank" rel="noopener noreferrer">Reading Papyri, Writing Ancient History (Roger S. Bagnall)</a> - Demonstrates how historians evaluate everyday tax receipts, contracts, and private letters from Greco-Roman Egypt, including modern digital papyrological tools and material analysis.</p>
+<p>Cuneiform Philology and Mesopotamian Archives: <a href="https://books.google.com/books?isbn=9780674049680" target="_blank" rel="noopener noreferrer">Reading and Writing in Babylon (Dominique Charpin)</a> - Explores scribal education, clay-tablet materiality, archival organization, and pragmatic literacy across Mesopotamian royal, legal, and private collections.</p>
+<p>Digital Epigraphy, Papyrology, and Linked Open Data: <a href="https://teach.dariah.eu/course/view.php?name=ENCODE" target="_blank" rel="noopener noreferrer">ENCODE: Digital Tools for the Research and Study of Ancient Writing Cultures (#dariahTeach)</a> - Complete this free self-paced online course for hands-on training in digital Greek and Latin epigraphy, digital papyrology, EpiDoc standards, and Linked Open Data.</p>
+<p>Digital Spatial History and Ancient GIS: <a href="https://github.com/SunoikisisDC/SunoikisisDC-2025-2026/wiki/5-GIS" target="_blank" rel="noopener noreferrer">Sunoikisis Digital Classics: Geographic Information Systems (SunoikisisDC)</a> - Follow this open-access seminar's recorded lecture, readings, and hands-on QGIS tutorial to map and analyze ancient historical datasets using free open-source geospatial software.</p>
+    </article>
+  </main>
 
 </body>
 </html>

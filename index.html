@@ -1,263 +1,411 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
 
-<title>Hocbigg - Ancient History</title>
-<link rel="stylesheet" href="/ancient-history/style.css">
-<meta name="description" content="Path to a free self-taught education in Ancient History!">
+  <title>Hocbigg - Ancient History</title>
+  <meta name="description" content="Path to a free self-taught education in Ancient History!">
+  <meta name="author" content="hocbigg">
 
-<link rel="canonical" href="https://hocbigg.github.io/ancient-history/">
+  <link rel="canonical" href="https://hocbigg.github.io/ancient-history/">
+  <meta property="og:title" content="Hocbigg - Ancient History">
+  <meta property="og:description" content="Path to a free self-taught education in Ancient History!">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hocbigg.github.io/ancient-history/">
+  <link rel="icon" href="https://hocbigg.github.io/images/favicon.ico">
 
-<meta property="og:title" content="Hocbigg - Ancient History">
-<meta property="og:description" content="Path to a free self-taught education in Ancient History!">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://hocbigg.github.io/ancient-history/">
-<meta name="author" content="hocbigg">
-<link rel="icon" href="https://hocbigg.github.io/images/favicon.ico">
+  <style>
+:root {
+  color-scheme: light dark;
+
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #595959;
+  --border: #e0e0e0;
+  --th-bg: #f6f8fa;
+  --code-bg: #f4f4f4;
+  --link: #0969da;
+  --focus-ring: #0969da;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --muted: #8b949e;
+    --border: #30363d;
+    --th-bg: #161b22;
+    --code-bg: #161b22;
+    --link: #58a6ff;
+    --focus-ring: #58a6ff;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 1.5rem auto;
+  max-width: 60rem;
+  padding: 0 1rem 3.5rem;
+  background-color: var(--bg);
+  color: var(--fg);
+  font: 1.15rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+
+.site-header {
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 0.5rem 1.25rem;
+  font-size: 1rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+nav .nav-brand {
+  color: var(--fg);
+  font-weight: 700;
+  margin-right: 0.5rem;
+}
+
+.skip-link {
+  position: absolute;
+  transform: translateY(-150%);
+  left: 1rem;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.5rem 1rem;
+  z-index: 100;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(1rem);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.3;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: var(--fg);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 2rem;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+h5 {
+  font-size: 1.15rem;
+}
+
+h6 {
+  font-size: 1rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+p, ul, ol, blockquote, table {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+li > ul,
+li > ol {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+li {
+  margin-bottom: 0.25rem;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:has(img) {
+  text-decoration: none;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.page-header .page-subtitle {
+  color: var(--muted);
+  font-size: 1.15rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.page-header img {
+  margin: 0 auto 1rem;
+  display: block;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  background-color: var(--code-bg);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+pre {
+  background-color: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  border: none;
+  font-size: 0.9rem;
+  border-radius: 0;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.75rem;
+  vertical-align: top;
+}
+
+th {
+  background-color: var(--th-bg);
+  font-weight: 600;
+}
+
+blockquote {
+  margin-inline: 0;
+  border-left: 4px solid var(--border);
+  padding-left: 1rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    color: #000;
+    background: #fff;
+  }
+  .skip-link, nav {
+    display: none;
+  }
+}
+  </style>
 </head>
-
 <body>
 
-<nav>
-<a href="/">Hocbigg</a>
-<a href="/ancient-history/">Ancient-History</a>
-<a href="/ancient-history/advanced_topics.html">Advanced Topics</a>
-<a href="/ancient-history/projects.html">Projects</a>
-<a href="/ancient-history/extras/courses.html">Extra Courses</a>
-<a href="/ancient-history/extras/readings.html">Extra Reading</a>
-<a href="https://github.com/hocbigg/ancient-history/" target="_blank">View on Github</a>
-</nav>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<main>
-<article>
+  <header class="site-header">
+    <nav aria-label="Main Navigation">
+    <ul>
+      <li><a href="https://hocbigg.github.io/" class="nav-brand">Hocbigg</a></li>
+      <li><a href="/ancient-history/">Ancient History</a></li>
+      <li><a href="/ancient-history/advanced_topics.html">Advanced Topics</a></li>
+      <li><a href="/ancient-history/projects.html">Projects</a></li>
+      <li><a href="/ancient-history/extras/readings.html">Extra Readings</a></li>
+      <li><a href="/ancient-history/extras/courses.html">Extra Courses</a></li>
+      <li><a href="https://github.com/hocbigg/ancient-history" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+    </ul>
+    </nav>
+  </header>
 
+  <main id="main-content">
+    <article>
 <header class="page-header">
-  <img src="/images/logo.png" alt="">
+  <img src="/images/logo.png" alt="Hocbigg logo">
   <h1>Hocbigg - Ancient History</h1>
+  <p class="page-subtitle">Path to a free self-taught education in Ancient History!</p>
+  <p class="last-updated"><small>Last updated on: <time datetime="2026-12-14">2026-12-14</time></small></p>
 </header>
-
-<h1 id="contents">Contents</h1>
-<ul>
-<li><a href="#summary">Summary</a></li>
-<li><a href="#communities">Communities</a></li>
-<li><a href="#curriculum">Curriculum</a></li>
-<li><a href="#code-of-conduct">Code of conduct</a></li>
-</ul>
-<h1 id="summary">Summary</h1>
-<p>The Ancient History curriculum is a complete education in Ancient History using online materials.</p>
-<h2 id="organization">Organization</h2>
-<p>This repository is organized into three main components:</p>
-<ul>
-<li><strong>Core Curriculum</strong> (this page): the foundational knowledge of the field;</li>
-<li><strong><a href="advanced_topics.html">Advanced Topics</a></strong>: focused study in specific areas;</li>
-<li><strong><a href="projects.html">Projects</a></strong>: support learning through practical application throughout the curriculum.</li>
-</ul>
-<p><strong>Process:</strong> Learners may work through the curriculum independently or collaboratively, and either sequentially or selectively.</p>
-<ul>
-<li>For simplicity, courses in the Core Curriculum are ordered according to their prerequisites.</li>
-<li>The Core Curriculum provides a shared foundation and is intended to be completed in full.</li>
-<li>Advanced Topics are optional; learners are encouraged to select one area of focus and complete all courses within that topic.</li>
-</ul>
-<p>Practical work is integrated through the <a href="projects.html">Projects section</a> and may be undertaken alongside coursework.</p>
-<p>Note: When there are courses or books that don't fit into the curriculum but are otherwise of high quality,
-they belong in <a href="extras/courses.html">extras/courses</a>, <a href="extras/readings.html">extras/readings</a>.</p>
-<p><strong><a href="/CONTRIBUTING.html">How to contribute</a></strong></p>
-<h1 id="communities">Communities</h1>
+<h2 id="introduction">Introduction</h2>
+<h3 id="communities">Communities</h3>
 <ul>
 <li>Forums:<ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.unrv.com/forum/">UNRV Roman History Forums</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://historum.com/ancient-history/">Historum Ancient History Forum</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.ancient-origins.net/forum">Ancient Origins Forums</a></li>
+<li><a href="https://www.unrv.com/forum/" target="_blank" rel="noopener noreferrer">UNRV Roman History Forums</a></li>
+<li><a href="https://historum.com/ancient-history/" target="_blank" rel="noopener noreferrer">Historum Ancient History Forum</a></li>
+<li><a href="https://www.ancient-origins.net/forum" target="_blank" rel="noopener noreferrer">Ancient Origins Forums</a></li>
 </ul>
 </li>
 <li>Subreddits:<ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/AskHistorians/">r/AskHistorians</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/history/">r/history</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/ancienthistory/">r/ancienthistory</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/AncientWorld/">r/AncientWorld</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/AncientCivilizations/">r/AncientCivilizations</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/Archaeology/">r/Archaeology</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/AncientRome/">r/AncientRome</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/AncientGreece/">r/AncientGreece</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/ancientegypt/">r/ancientegypt</a></li>
+<li><a href="https://www.reddit.com/r/AskHistorians/" target="_blank" rel="noopener noreferrer">r/AskHistorians</a></li>
+<li><a href="https://www.reddit.com/r/history/" target="_blank" rel="noopener noreferrer">r/history</a></li>
+<li><a href="https://www.reddit.com/r/ancienthistory/" target="_blank" rel="noopener noreferrer">r/ancienthistory</a></li>
+<li><a href="https://www.reddit.com/r/AncientWorld/" target="_blank" rel="noopener noreferrer">r/AncientWorld</a></li>
+<li><a href="https://www.reddit.com/r/AncientCivilizations/" target="_blank" rel="noopener noreferrer">r/AncientCivilizations</a></li>
+<li><a href="https://www.reddit.com/r/Archaeology/" target="_blank" rel="noopener noreferrer">r/Archaeology</a></li>
+<li><a href="https://www.reddit.com/r/AncientRome/" target="_blank" rel="noopener noreferrer">r/AncientRome</a></li>
+<li><a href="https://www.reddit.com/r/AncientGreece/" target="_blank" rel="noopener noreferrer">r/AncientGreece</a></li>
+<li><a href="https://www.reddit.com/r/ancientegypt/" target="_blank" rel="noopener noreferrer">r/ancientegypt</a></li>
 </ul>
 </li>
 <li>Discord servers:<ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://discord.gg/history">World History</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://discord.gg/A6uwvFeaGC">SPQR Scholar</a></li>
+<li><a href="https://discord.gg/history" target="_blank" rel="noopener noreferrer">World History</a></li>
+<li><a href="https://discord.gg/A6uwvFeaGC" target="_blank" rel="noopener noreferrer">SPQR Scholar</a></li>
 </ul>
 </li>
-<li>You can also interact through <a target="_blank" rel="noopener noreferrer" href="https://github.com/hocbigg/ancient-history/issues">GitHub issues</a>. If there is a problem with a course, or a change needs to be made to the curriculum, this is the place to start the conversation. Read more <a href="/CONTRIBUTING.html">here</a>.</li>
-<li>
-<p>Join our Discord server (for discussions around this and other curricula): </p>
-<p><a target="_blank" rel="noopener noreferrer" href="https://discord.gg/KHqAv4Nvm5"><img alt="discord link" src="/assets/discord.png" /></a></p>
-</li>
+<li>You can also interact through <a href="https://github.com/hocbigg/ancient-history/issues" target="_blank" rel="noopener noreferrer">GitHub issues</a>. If there is a problem with a course, or a change needs to be made to the curriculum, this is the place to start the conversation. Read more <a href="/CONTRIBUTING.html">here</a>.</li>
 </ul>
-<h1 id="curriculum">Curriculum</h1>
-<ul>
-<li><a href="#how-to-use-this-curriculum">How to use this curriculum</a></li>
-<li><a href="#historical-method--evidence">Historical Method &amp; Evidence</a></li>
-<li><a href="#prehistory-and-the-first-societies-before-3000-bce">Prehistory and the First Societies before 3000 BCE</a></li>
-<li><a href="#the-first-civilizations-30001500-bce">The First Civilizations 3000–1500 BCE</a><ul>
-<li><a href="#mesopotamia--the-near-east">Mesopotamia &amp; the Near East</a></li>
-<li><a href="#egypt--nubia">Egypt &amp; Nubia</a></li>
-<li><a href="#indus-valley">Indus Valley</a></li>
-<li><a href="#early-china">Early China</a></li>
-</ul>
-</li>
-<li><a href="#the-age-of-empires-1500300-bce">The Age of Empires 1500–300 BCE</a><ul>
-<li><a href="#near-east--iran">Near East &amp; Iran</a></li>
-<li><a href="#greece">Greece</a></li>
-<li><a href="#india">India</a></li>
-<li><a href="#china">China</a></li>
-</ul>
-</li>
-<li><a href="#rome-and-the-mediterranean-300-bce--300-ce">Rome and the Mediterranean 300 BCE – 300 CE</a></li>
-<li><a href="#economy-society-and-power">Economy, Society, and Power</a></li>
-<li><a href="#warfare-technology-and-administration">Warfare, Technology, and Administration</a></li>
-<li><a href="#late-antiquity-300700-ce">Late Antiquity 300–700 CE</a></li>
-<li><a href="#comparative-empires--global-systems">Comparative Empires &amp; Global Systems</a></li>
-<li><a href="#working-with-ancient-sources">Working with Ancient Sources</a></li>
-<li><a href="#xi-research--writing">XI. Research &amp; Writing</a></li>
-</ul>
-<h2 id="how-to-use-this-curriculum">How to use this curriculum</h2>
-<p>This roadmap is designed for complete beginners who want to build a solid, college-level understanding of Ancient History through independent self-study. It is organized into eleven sections (I through XI).</p>
-<h3 id="core-sections">Core Sections</h3>
-<p>These sections form the essential foundation of the discipline. They give you the basic chronological spine of ancient history plus the most important skills and concepts needed to understand the field coherently.</p>
-<ol>
-<li>
-<p>I. Historical Method &amp; Evidence<br />
-   Start here. This section teaches you how historians think, how we know what we know, and how to work with ancient evidence. It is the most important starting point.</p>
-</li>
-<li>
-<p>II. Prehistory and the First Societies (before 3000 BCE)<br />
-   Move to this next. It covers the very beginning of human societies before the first cities and writing systems.</p>
-</li>
-<li>
-<p>III. The First Civilizations (3000–1500 BCE)<br />
-   Read this entire section. It introduces the earliest complex societies that set the patterns for everything that follows.</p>
-</li>
-<li>
-<p>IV. The Age of Empires (1500–300 BCE)<br />
-   Continue here. This covers the major empires and cultural developments during the later Bronze Age and early Iron Age.</p>
-</li>
-<li>
-<p>V. Rome and the Mediterranean (300 BCE – 300 CE)<br />
-   Finish the core chronological narrative with the rise and peak of the Roman world.</p>
-</li>
-</ol>
-<p>These five sections (I–V) give you a complete, chronological overview of ancient history from human origins to the height of the classical world. Work through them in order before moving to <a href="advanced_topics.html">Advanced Topics</a> (VI–XI).</p>
-<h2 id="historical-method-evidence">Historical Method &amp; Evidence</h2>
-<table>
-<thead>
-<tr>
-<th>Topic</th>
-<th>Resource</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Historical thinking</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://www.inquirygroup.org/history-lessons">Stanford History Education Group – Reading Like a Historian</a></td>
-</tr>
-<tr>
-<td>Primary vs secondary sources</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://www.perseus.tufts.edu/hopper/">Perseus Digital Library</a></td>
-</tr>
-<tr>
-<td>Chronology &amp; dating</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://www.britishmuseum.org/collection">British Museum: How do we date the past</a></td>
-</tr>
-<tr>
-<td>Archaeological method</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://www.futurelearn.com/courses/archaeology">University of Reading: Archaeology course (FutureLearn)</a></td>
-</tr>
-<tr>
-<td>Ancient writing systems</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://www.britishmuseum.org/collection">British Museum cuneiform &amp; hieroglyphs</a> (explore galleries and articles on cuneiform and Egyptian scripts)</td>
-</tr>
-</tbody>
-</table>
-<h2 id="prehistory-and-the-first-societies-before-3000-bce">Prehistory and the First Societies (before 3000 BCE)</h2>
-<table>
-<thead>
-<tr>
-<th>Topic</th>
-<th>Resource</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Human origins</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://humanorigins.si.edu/">Smithsonian Human Origins</a></td>
-</tr>
-<tr>
-<td>Neolithic Revolution</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://www.khanacademy.org/humanities/world-history/world-history-beginnings/birth-agriculture-neolithic-revolution">Khan Academy: Prehistory</a></td>
-</tr>
-<tr>
-<td>Early farming villages</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://www.britishmuseum.org/learn/schools/ages-7-11/ancient-britain/classroom-resource-neolithic-britain">British Museum Neolithic</a></td>
-</tr>
-</tbody>
-</table>
-<h2 id="the-first-civilizations-30001500-bce">The First Civilizations (3000–1500 BCE)</h2>
-<h3 id="mesopotamia-the-near-east">Mesopotamia &amp; the Near East</h3>
-<ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://archive.org/details/historyofancient0000vand_w8g2">Marc Van de Mieroop, <em>A History of the Ancient Near East</em></a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://oyc.yale.edu/">Yale Open Course: Early Mesopotamia</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.britishmuseum.org/collection">British Museum Mesopotamia</a></li>
-</ul>
-<h3 id="egypt-nubia">Egypt &amp; Nubia</h3>
-<ul>
-<li>Shaw (optional)</li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.uee.ucla.edu/">UCLA Egyptology</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.britishmuseum.org/collection">British Museum Nubia &amp; Kush</a></li>
-</ul>
-<h3 id="indus-valley">Indus Valley</h3>
-<ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.britishmuseum.org/collection">British Museum Indus Civilization</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.worldhistory.org/Indus_Valley_Civilization/">Ancient.eu Indus Valley</a> (now World History Encyclopedia)</li>
-</ul>
-<h3 id="early-china">Early China</h3>
-<ul>
-<li>Li Feng (already listed)</li>
-</ul>
-<h2 id="the-age-of-empires-1500300-bce">The Age of Empires (1500–300 BCE)</h2>
-<h3 id="near-east-iran">Near East &amp; Iran</h3>
-<ul>
-<li>Briant (reference)</li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.livius.org/articles/dynasty/achaemenids/">Livius.org Persian Empire</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://oyc.yale.edu/">Yale Open Course: Persia</a> (integrated into broader ancient courses)</li>
-</ul>
-<h3 id="greece">Greece</h3>
-<ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://oyc.yale.edu/classics/clcv-205">Yale Open Course: Ancient Greek History</a></li>
-<li>Pomeroy (reference)</li>
-</ul>
-<h3 id="india">India</h3>
-<ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://archive.org/search?query=Romila+Thapar">Romila Thapar</a></li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.britishmuseum.org/collection">British Museum South Asia</a></li>
-</ul>
-<h3 id="china">China</h3>
-<ul>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.edx.org/learn/chinese-history/harvard-university-chinas-first-empires-and-the-rise-of-buddhism">Early China + Qin + Han (ChinaX edX)</a></li>
-</ul>
-<h2 id="rome-and-the-mediterranean-300-bce-300-ce">Rome and the Mediterranean (300 BCE – 300 CE)</h2>
-<ul>
-<li>Mary Beard (reference)</li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/21h-301-the-ancient-world-greece-fall-2004/">MIT OCW Rome</a> (related MIT OCW on ancient world including Rome)</li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://oyc.yale.edu/history/hist-210">Open Yale Roman Empire</a> (integrated into Late Antiquity/Rome courses)</li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://www.perseus.tufts.edu/hopper/collections">Perseus Roman sources</a></li>
-</ul>
-<h1 id="code-of-conduct">Code of conduct</h1>
-<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/hocbigg/code-of-conduct">Hocbigg's code of conduct</a>.</p>
-</article>
-</main>
+<h2 id="curriculum">Curriculum</h2>
+<h3 id="historical-method-and-archaeological-evidence">Historical Method and Archaeological Evidence</h3>
+<p>This subject introduces how ancient historians and archaeologists reconstruct the past by combining fragmentary texts, inscriptions, artifacts, and chronological dating methods.</p>
+<p><a href="https://openstax.org/books/world-history-volume-1/pages/1-introduction" target="_blank" rel="noopener noreferrer">World History Volume 1, to 1500: Chapter 1, Understanding the Past (OpenStax)</a> - Begin with this free open-access chapter for a plain introduction to historical thinking, primary and secondary sources, and causation.</p>
+<p><a href="https://mds.marshall.edu/oa-textbooks/822" target="_blank" rel="noopener noreferrer">Digging into Archaeology: A Brief OER Introduction to Archaeology with Activities (Paskey &amp; Cisneros)</a> - Read this free open textbook alongside the OpenStax chapter above to learn how excavation, stratigraphy, relative and absolute dating, and artifact analysis supply evidence where written records are scarce.</p>
+<p><a href="https://www.open.edu/openlearn/history-the-arts/classical-studies/introducing-the-classical-world/content-section-0" target="_blank" rel="noopener noreferrer">Introducing the Classical world (OpenLearn / The Open University)</a> - Follow the two foundational readings above with this free 20-hour interactive course to practice synthesizing literary texts, visual art, and archaeological remains.</p>
+<p><a href="https://open.oregonstate.education/ancientcivilizations/" target="_blank" rel="noopener noreferrer">Ancient Civilizations: A World History Sourcebook (John R. Bawden / Oregon State University)</a> - Keep this free primary-source reader alongside all regional sections below, starting with its opening guide on how to analyze ancient primary documents critically.</p>
+<h3 id="prehistory-and-the-neolithic-transition">Prehistory and the Neolithic Transition</h3>
+<p>This subject covers human biological origins, Paleolithic hunter-gatherer lifeways, the Neolithic agricultural transition, and the emergence of the earliest settled villages.</p>
+<p><a href="https://openstax.org/books/world-history-volume-1/pages/2-introduction" target="_blank" rel="noopener noreferrer">World History Volume 1, to 1500: Chapter 2, Early Humans (OpenStax)</a> - Start with this free textbook chapter for a clear chronological narrative of hominin migration, Paleolithic foraging societies, and early farming communities.</p>
+<p><a href="https://www.youtube.com/playlist?list=PL49C7AA14331CFEF3" target="_blank" rel="noopener noreferrer">History of the World to 1500 CE (Columbia University / Richard Bulliet, YouTube)</a> - Watch Sessions 1 to 3 alongside the OpenStax chapter above for full university lectures on early human adaptation and domestication, returning to Sessions 4 to 12 as you progress through later ancient regions.</p>
+<p><a href="https://explorations.americananthro.org/" target="_blank" rel="noopener noreferrer">Explorations: An Open Invitation to Biological Anthropology (American Anthropological Association)</a> - An optional free scientific supplement to OpenStax Chapter 2; read Chapters 9 through 12 if you want deeper grounding in the hominin fossil record and the emergence of Homo sapiens.</p>
+<p><a href="https://books.google.com/books?isbn=9780500296301" target="_blank" rel="noopener noreferrer">The Human Past: World Prehistory and the Development of Human Societies (Chris Scarre, ed.)</a> - A comprehensive paid alternative to the free OpenStax overview above for learners who want a specialist-authored, richly illustrated textbook covering global prehistory through early urbanism.</p>
+<h3 id="ancient-mesopotamia-and-the-near-east">Ancient Mesopotamia and the Near East</h3>
+<p>This subject traces Near Eastern states and empires from early Sumer, Akkad, and Old Babylon through the Late Bronze Age international system and its collapse to the Neo-Assyrian, Neo-Babylonian, and Achaemenid Persian empires.</p>
+<p><a href="https://openstax.org/books/world-history-volume-1/pages/3-2-ancient-mesopotamia" target="_blank" rel="noopener noreferrer">World History Volume 1, to 1500: Section 3.2, Ancient Mesopotamia (OpenStax)</a> - Begin with this free section on Sumer, Akkad, and Hammurabi's Babylon, then continue directly into Chapter 4 of the same textbook for the Hittite, Assyrian, Neo-Babylonian, and Persian empires.</p>
+<p><a href="https://books.google.com/books?isbn=9781405149112" target="_blank" rel="noopener noreferrer">A History of the Ancient Near East, ca. 3000-323 BC (Marc Van de Mieroop)</a> - The canonical paid undergraduate alternative to the free OpenStax chapters above, offering a unified narrative of Near Eastern politics, trade, and society from early city-states through Alexander's conquest.</p>
+<p><a href="https://www.youtube.com/watch?v=hyry8mgXiTk" target="_blank" rel="noopener noreferrer">1177 BC: The Year Civilization Collapsed (Eric H. Cline / Oriental Institute, YouTube)</a> - Pair this recorded museum lecture with your survey reading above to understand the interconnected Late Bronze Age world and the systemic collapse that reshaped the Near East and Eastern Mediterranean.</p>
+<p><a href="https://books.google.com/books?isbn=9780521253697" target="_blank" rel="noopener noreferrer">Ancient Persia: A Concise History of the Achaemenid Empire, 550-330 BCE (Matt Waters)</a> - Builds on Van de Mieroop's closing chapters with a concise, accessible study of Cyrus, Darius, Xerxes, and Persian imperial administration written from Near Eastern evidence.</p>
+<p><a href="https://www.youtube.com/watch?v=Rd7MrGy_tEg" target="_blank" rel="noopener noreferrer">The Epic of Gilgamesh: Lecture by Andrew George (Harvard University, YouTube)</a> - Watch this expert lecture on Mesopotamia's foundational literary work alongside the Gilgamesh selections in Bawden's open primary-source reader.</p>
+<p><a href="https://avalon.law.yale.edu/ancient/hamframe.asp" target="_blank" rel="noopener noreferrer">The Code of Hammurabi (Yale Avalon Project)</a> - Read this free primary-source translation alongside the Old Babylonian chapters above to examine how ancient royal law codes structured justice, social hierarchy, and authority.</p>
+<h3 id="ancient-egypt-and-nubia">Ancient Egypt and Nubia</h3>
+<p>This subject examines Nile Valley civilization from the Predynastic era through the Old, Middle, and New Kingdoms, the Late Period, and the Nubian kingdoms of Kush up to the Ptolemaic conquest.</p>
+<p><a href="https://openstax.org/books/world-history-volume-1/pages/3-introduction" target="_blank" rel="noopener noreferrer">World History Volume 1, to 1500: Chapter 3, Early Civilizations and Urban Societies (OpenStax)</a> - Read Section 3.3 as a free entry point to Predynastic through New Kingdom Egypt, and continue into Section 4.3 of Chapter 4 for the Late Period and Kush.</p>
+<p><a href="https://books.google.com/books?isbn=9780192804587" target="_blank" rel="noopener noreferrer">The Oxford History of Ancient Egypt (Ian Shaw, ed.)</a> - A full-length paid scholarly alternative to the OpenStax overview above, combining specialist chapters across every dynastic and intermediate period.</p>
+<p><a href="https://www.edx.org/learn/archaeology/harvard-university-pyramids-of-giza-ancient-egyptian-art-and-archaeology" target="_blank" rel="noopener noreferrer">Pyramids of Giza: Ancient Egyptian Art and Archaeology (HarvardX / edX)</a> - Complements the chronological surveys above with an interactive, artifact-driven exploration of Old Kingdom society and monument building (free to audit during the temporary course access window).</p>
+<p><a href="https://books.google.com/books?isbn=9780924171284" target="_blank" rel="noopener noreferrer">Ancient Nubia: Egypt's Rival in Africa (David O'Connor)</a> - Pairs directly with Shaw's Egypt-centered history by examining Kerma, Napata, and Meroe as major African civilizations in their own right.</p>
+<p><a href="https://www.youtube.com/watch?v=n7tABAPqMhA" target="_blank" rel="noopener noreferrer">Memories of the Kings and Queens of Kush: Archaeology and Heritage at El Kurru (Geoff Emberling / Harvard Museum of the Ancient Near East, YouTube)</a> - An accessible free recorded lecture that complements or substitutes for O'Connor's book with archaeological evidence from the Kushite royal cemeteries and Egypt's Twenty-fifth Dynasty.</p>
+<h3 id="ancient-india-indus-valley-to-the-classical-age">Ancient India: Indus Valley to the Classical Age</h3>
+<p>This subject surveys South Asian antiquity from the urban Harappan civilization through the Vedic age, early state formation, Buddhism and Jainism, and the Mauryan and Gupta empires.</p>
+<p><a href="https://openstax.org/books/world-history-volume-1/pages/5-introduction" target="_blank" rel="noopener noreferrer">World History Volume 1, to 1500: Chapter 5, Asia in Ancient Times (OpenStax)</a> - Start with Section 5.4 (paired with Section 3.4 in Chapter 3 on the Indus Valley) for a free overview of Harappan urbanism, Vedic culture, Buddhism, Jainism, and the Mauryan Empire.</p>
+<p><a href="https://books.google.com/books?isbn=9780143029892" target="_blank" rel="noopener noreferrer">Early India: From the Origins to AD 1300 (Romila Thapar)</a> - A classic paid narrative history that expands on the free OpenStax overview above; focus on the chapters from prehistory through the Gupta period.</p>
+<p><a href="https://books.google.com/books?isbn=9788131716779" target="_blank" rel="noopener noreferrer">A History of Ancient and Early Medieval India: From the Stone Age to the 12th Century (Upinder Singh)</a> - An alternative paid undergraduate textbook to Thapar above, particularly valuable for its coverage of Harappan archaeology, material culture, and boxed primary-source excerpts.</p>
+<p><a href="https://www.cs.colostate.edu/~malaiya/ashoka.html" target="_blank" rel="noopener noreferrer">The Edicts of King Ashoka (translated by Ven. S. Dhammika)</a> - Read these free translated rock and pillar inscriptions alongside the Mauryan chapters above to study imperial governance and moral policy directly from contemporary epigraphy.</p>
+<h3 id="ancient-china-bronze-age-to-the-han-empire">Ancient China: Bronze Age to the Han Empire</h3>
+<p>This subject covers early Chinese civilization from Neolithic cultures and the Shang and Zhou dynasties through Warring States philosophy to the Qin unification and the Han Empire.</p>
+<p><a href="https://www.edx.org/learn/chinese-history/harvard-university-chinas-political-and-intellectual-foundations-from-sage-kings-to-confucius" target="_blank" rel="noopener noreferrer">China's Political and Intellectual Foundations: From Sage Kings to Confucius (HarvardX / edX)</a> - Begin with this free audit-track course for an accessible introduction to the Shang and Zhou dynasties alongside Confucian, Daoist, and Legalist thought.</p>
+<p><a href="https://www.edx.org/learn/chinese-history/harvard-university-chinas-first-empires-and-the-rise-of-buddhism" target="_blank" rel="noopener noreferrer">China's First Empires and the Rise of Buddhism (HarvardX / edX)</a> - Follow Part 1 above with this sequential HarvardX module covering the Qin unification, Han imperial institutions, and early Buddhism in China.</p>
+<p><a href="https://books.google.com/books?isbn=9780521719810" target="_blank" rel="noopener noreferrer">Early China: A Social and Cultural History (Li Feng)</a> - Complements or deepens the first HarvardX course above with a thorough paid textbook tracing Neolithic societies through the Shang, Zhou, and Warring States periods up to 221 BCE.</p>
+<p><a href="https://books.google.com/books?isbn=9780674024779" target="_blank" rel="noopener noreferrer">The Early Chinese Empires: Qin and Han (Mark Edward Lewis)</a> - Builds sequentially on Li Feng's book and accompanies the second HarvardX course, examining Qin and Han law, statecraft, religion, and frontier relations from 221 BCE to 220 CE.</p>
+<p><a href="http://classics.mit.edu/Confucius/analects.html" target="_blank" rel="noopener noreferrer">The Analects of Confucius (MIT Internet Classics Archive)</a> - Read this free full-text translation alongside your Eastern Zhou studies to engage directly with foundational Confucian ideas on ritual, ethics, and governance.</p>
+<h3 id="ancient-greece-and-the-hellenistic-world">Ancient Greece and the Hellenistic World</h3>
+<p>This subject traces Greek civilization from the Bronze Age Aegean and the rise of the classical polis through the Persian and Peloponnesian Wars to Alexander the Great and the Hellenistic kingdoms.</p>
+<p><a href="https://oyc.yale.edu/classics/clcv-205" target="_blank" rel="noopener noreferrer">Introduction to Ancient Greek History (CLCV 205, Open Yale Courses)</a> - Watch or read these 24 free recorded Yale lectures by Donald Kagan as your primary narrative spine from the Bronze Age through the death of Alexander.</p>
+<p><a href="https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.04.0009" target="_blank" rel="noopener noreferrer">An Overview of Classical Greek History from Mycenae to Alexander (Thomas R. Martin / Perseus)</a> - Use this free, chapter-by-chapter online textbook alongside Kagan's lectures above as a structured written reference narrative.</p>
+<p><a href="https://books.google.com/books?isbn=9780199846047" target="_blank" rel="noopener noreferrer">Ancient Greece: A Political, Social, and Cultural History (Sarah B. Pomeroy et al.)</a> - A fuller paid textbook alternative to Martin above that integrates social and cultural history and continues beyond Alexander through the Hellenistic kingdoms.</p>
+<p><a href="http://classics.mit.edu/Herodotus/history.html" target="_blank" rel="noopener noreferrer">The History of Herodotus (MIT Internet Classics Archive)</a> - Read Books I and V to IX alongside the Persian Wars lectures above to encounter the earliest surviving Greek historical prose and ethnographic inquiry.</p>
+<p><a href="http://classics.mit.edu/Thucydides/pelopwar.html" target="_blank" rel="noopener noreferrer">The History of the Peloponnesian War (Thucydides / MIT Internet Classics Archive)</a> - Follow Herodotus with key selections such as Pericles's Funeral Oration and the Melian Dialogue to study critical historical method and power politics in fifth-century Greece.</p>
+<h3 id="ancient-rome-and-late-antiquity">Ancient Rome and Late Antiquity</h3>
+<p>This subject covers Rome from its Republican foundations and Mediterranean expansion through the Augustan Principate and High Empire to the third-century crisis, Christianization, and the fifth-century transformation of the Western Empire.</p>
+<p><a href="https://ocw.mit.edu/courses/21h-132-the-ancient-world-rome-spring-2017/" target="_blank" rel="noopener noreferrer">The Ancient World: Rome (21H.132, MIT OpenCourseWare)</a> - Use this free MIT course syllabus, reading calendar, and complete set of PDF lecture slides as your structural guide from early Rome through Constantine and 476 CE.</p>
+<p><a href="https://books.google.com/books?isbn=9780199730575" target="_blank" rel="noopener noreferrer">The Romans: From Village to Empire (Mary T. Boatwright et al.)</a> - Serves as the main paid chronological textbook paired with the MIT OpenCourseWare course above, spanning the full arc from the early Republic to the end of the Western Empire.</p>
+<p><a href="https://books.google.com/books?isbn=9781631492228" target="_blank" rel="noopener noreferrer">SPQR: A History of Ancient Rome (Mary Beard)</a> - An accessible, thematic paid alternative or companion to Boatwright for the monarchy through 212 CE, emphasizing Roman social history and the limits of our sources.</p>
+<p><a href="https://www.open.edu/openlearn/history-the-arts/hadrians-rome/content-section-0" target="_blank" rel="noopener noreferrer">Hadrian's Rome (OpenLearn / The Open University)</a> - A free 10-hour interactive module that complements the broad surveys above with an evidence-driven case study uniting monuments, coins, inscriptions, and texts.</p>
+<p><a href="https://www.gutenberg.org/ebooks/19725" target="_blank" rel="noopener noreferrer">The History of Rome, Books 01 to 08 (Livy / Project Gutenberg)</a> - Read Livy's early books alongside your study of the early Republic to see how Romans shaped civic memory through foundation legends and moral exempla.</p>
+<p><a href="http://classics.mit.edu/Augustus/deeds.html" target="_blank" rel="noopener noreferrer">The Deeds of the Divine Augustus (Augustus / MIT Internet Classics Archive)</a> - Read this short public-domain inscription alongside Tacitus below to compare Augustus's official self-presentation with later senatorial criticism of imperial rule.</p>
+<p><a href="http://classics.mit.edu/Tacitus/annals.html" target="_blank" rel="noopener noreferrer">The Annals (Tacitus / MIT Internet Classics Archive)</a> - Pair Tacitus's opening books on Augustus and Tiberius with Augustus's own Res Gestae above to see how Roman historians dissected imperial power and political rhetoric.</p>
+    </article>
+  </main>
 
 </body>
 </html>
